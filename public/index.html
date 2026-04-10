@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial App Mongo</title>
+</head>
+<body>
+
+<h2>Financial App (MongoDB)</h2>
+
+<h3>Register</h3>
+<input id="user" placeholder="username">
+<input id="pass" placeholder="password">
+<button onclick="register()">Register</button>
+
+<h3>Add Data</h3>
+<input id="title" placeholder="title">
+<input id="amount" placeholder="amount">
+<button onclick="addData()">Save</button>
+
+<script>
+async function register(){
+ await fetch('/api/register',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({
+    username:user.value,
+    password:pass.value
+  })
+ });
+ alert("User saved");
+}
+
+async function addData(){
+ await fetch('/api/data',{
+  method:'POST',
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({
+    title:title.value,
+    amount:amount.value,
+    date:new Date().toISOString()
+  })
+ });
+ alert("Data saved");
+}
+</script>
+
+</body>
+</html>
